@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: shopease
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # paste your Neon connection string in the Render dashboard
+      - key: BETTER_AUTH_SECRET
+        generateValue: true # Render generates a strong random secret
+      - key: BETTER_AUTH_URL
+        sync: false # your public URL, e.g. https://shopease.onrender.com
